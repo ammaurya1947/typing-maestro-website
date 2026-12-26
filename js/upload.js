@@ -1,6 +1,6 @@
 import { APP_CONFIG, PLATFORM_META } from './config.js';
 import { formatBytes, resolvePlatformDownloads } from './releases.js';
-import { fetchFeedbackThreads, submitReply, formatRelativeTime } from './firebase.js';
+import { fetchFeedbackThreads, submitReply, formatRelativeTime, subscribeToLiveUpdates } from './firebase.js';
 
 const OWNER = APP_CONFIG.websiteRepoOwner;
 const REPO = APP_CONFIG.websiteRepoName;
@@ -520,6 +520,11 @@ async function init() {
   renderPlatformSlots();
   updateCliPreview();
   loadModerationInbox();
+  subscribeToLiveUpdates(() => {
+    const box = el('adminInboxList');
+    if (box && box.contains(document.activeElement)) return;
+    loadModerationInbox();
+  });
 }
 
 init();

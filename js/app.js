@@ -7,6 +7,7 @@ import {
   computeRatingSummary,
   ratingLabel,
   formatRelativeTime,
+  subscribeToLiveUpdates,
 } from './firebase.js';
 import {
   detectClientPlatform,
@@ -863,6 +864,21 @@ async function init() {
   ]);
   state.downloads = dl;
   renderDownloads();
+
+  subscribeToLiveUpdates(
+    () => {
+      const list = el('inboxThreadList');
+      if (list && list.contains(document.activeElement)) return;
+      syncCommunity(true);
+    },
+    (mode) => {
+      const statusEl = el('inboxSyncStatus');
+      if (!statusEl) return;
+      statusEl.textContent = mode === 'live'
+        ? '● Live Synced · App & Web'
+        : 'Auto-refreshing · App & Web';
+    }
+  );
 }
 
 init();

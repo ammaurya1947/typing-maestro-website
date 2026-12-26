@@ -244,3 +244,88 @@ export function formatRelativeTime(ts) {
     day: 'numeric',
   });
 }
+
+/**
+ * Subscribe to real-time updates on /feedback and /messages via Firebase RTDB SSE (EventSource),
+ * with automatic silent polling fallback if streaming is unavailable.
+ */
+export function subscribeToLiveUpdates(onUpdate, onStatus) {
+  let closed = false;
+  let debounceTimer = null;
+  let pollTimer = null;
+  const sources = [];
+  const seenInitial = { feedback: false, messages: false };
+  const connected = { feedback: false, messages: false };
+
+  const triggerUpdate = () => {
+    if (closed) return;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(() => {
+      if (!closed) onUpdate();
+    }, 350);
+  };
+
+  const stopPolling = () => {
+    if (pollTimer) {
+      clearInterval(pollTimer);
+      pollTimer = null;
+    }
+  };
+
+  const startPolling = () => {
+    if (closed || pollTimer) return;
+    pollTimer = setInterval(() => {
+      if (!closed && document.visibilityState === 'visible') {
+        onUpdate();
+      }
+    }, 20000);
+  };
+
+  const reportState = () => {
+    if (closed || typeof onStatus !== 'function') return;
+    if (connected.feedback || connected.messages) {
+      stopPolling();
+      onStatus('live');
+    } else {
+      startPolling();
+      onStatus('poll');
+    }
+  };
+
+  if (typeof EventSource === 'function') {
+    for (const node of ['feedback', 'messages']) {
+      try {
+        const es = new EventSource(`${BASE}/${node}.json`);
+        es.onopen = () => {
+          connected[node] = true;
+          reportState();
+        };
+        const handleEvent = () => {
+          if (!seenInitial[node]) {
+            seenInitial[node] = true;
+            return;
+          }
+          triggerUpdate();
+        };
+        es.addEventListener('put', handleEvent);
+        es.addEventListener('patch', handleEvent);
+        es.onerror = () => {
+          connected[node] = false;
+          reportState();
+        };
+        sources.push(es);
+      } catch {
+        connected[node] = false;
+      }
+    }
+  } else {
+    startPolling();
+  }
+
+  return () => {
+    closed = true;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    stopPolling();
+    for (const es of sources) es.close();
+  };
+}

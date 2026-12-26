@@ -1,0 +1,41 @@
+{
+  "appName": "Typing Maestro",
+  "latestVersion": "v1.0.0",
+  "updatedAt": "2026-12-26T00:00:00Z",
+  "platforms": {
+    "android": {
+      "version": "",
+      "fileName": "",
+      "url": "",
+      "sizeBytes": 0,
+      "sha256": "",
+      "minOs": "Android 8.0+ (arm64-v8a)",
+      "notes": "",
+      "updatedAt": "",
+      "source": ""
+    },
+    "windows": {
+      "version": "",
+      "fileName": "",
+      "url": "",
+      "sizeBytes": 0,
+      "sha256": "",
+      "minOs": "Windows 10 / 11 (x64)",
+      "notes": "",
+      "updatedAt": "",
+      "source": ""
+    },
+    "macos": {
+      "version": "",
+      "fileName": "",
+      "url": "",
+      "sizeBytes": 0,
+      "sha256": "",
+      "minOs": "macOS 12+ (Apple Silicon & Intel)",
+      "notes": "",
+      "updatedAt": "",
+      "source": ""
+    }
+  },
+  "history": []
+}

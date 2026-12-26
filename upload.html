@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Studio — Typing Maestro Release Manager</title>
+  <meta name="description" content="Developer Upload Studio for publishing Typing Maestro Android, Windows, and macOS builds and replying to community feedback." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="Typing Maestro Logo" />
+        <span>
+          Typing Maestro
+          <span class="brand-tag">Upload Studio</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Public Home</a>
+        <a href="index.html#downloads">Downloads Page</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="index.html#downloads">View Live Downloads</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill pill-cyan">Developer Release Console</span>
+        <h1>Upload Android, Windows &amp; macOS App Builds</h1>
+        <p>
+          Upload installers up to 45 MB directly from your browser using a GitHub Personal Access Token (<code>repo</code> scope), or link/upload builds up to 2 GB via GitHub Releases CLI.
+        </p>
+      </div>
+
+      <!-- Auth & Release Metadata -->
+      <div class="card card-glow card-pad" style="margin-bottom:24px">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px">
+          <div>
+            <h2 style="margin:0;font-size:1.3rem">1. Connect GitHub Publisher Account</h2>
+            <p style="margin:4px 0 0;color:var(--muted);font-size:0.88rem">
+              Your token stays strictly in this browser and authenticates directly against <code>api.github.com</code>. Never commit tokens to git.
+            </p>
+          </div>
+          <div id="authStatus"><span class="pill pill-muted">Not connected</span></div>
+        </div>
+
+        <div class="upload-auth-row">
+          <input class="input" id="ghTokenInput" type="password" placeholder="Paste GitHub PAT (ghp_... or github_pat_...) with Contents read/write access" />
+          <button class="btn btn-primary" id="connectGhBtn" type="button">Connect GitHub</button>
+          <button class="btn btn-ghost" id="logoutGhBtn" type="button">Clear</button>
+        </div>
+
+        <label style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:0.85rem;color:var(--ink-2);cursor:pointer">
+          <input type="checkbox" id="rememberToken" />
+          Remember token in this browser's <code>localStorage</code>
+        </label>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:20px 0" />
+
+        <div class="upload-meta-row">
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="releaseVersion"><span>Release Version Tag</span></label>
+            <input class="input" id="releaseVersion" type="text" value="v1.0.0" placeholder="v1.0.0" />
+          </div>
+          <div class="field-group" style="margin-bottom:0">
+            <label class="field-label" for="releaseNotes"><span>Release Notes / Changelog</span></label>
+            <input class="input" id="releaseNotes" type="text" placeholder="What's new in this release?" value="Initial cross-platform Typing Maestro release." />
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Platform Upload Slots -->
+      <div class="upload-grid" style="margin-bottom:28px">
+        <!-- Android -->
+        <section class="card card-pad">
+          <span class="pill" style="margin-bottom:10px">Android (.apk / .aab)</span>
+          <h3 style="margin:0 0 8px">Android Package</h3>
+          <div id="current-android" style="font-size:0.83rem;margin-bottom:12px"></div>
+
+          <div class="dropzone" id="drop-android">
+            <strong>Click or Drop Android APK</strong>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:4px">Supports .apk, .aab (SHA-256 auto-computed)</div>
+            <input id="file-android" type="file" accept=".apk,.aab" hidden />
+          </div>
+          <div id="picked-android" style="font-size:0.82rem;color:var(--ink-2);margin:10px 0"></div>
+
+          <div class="field-group">
+            <label class="field-label" for="minos-android"><span>Min Android OS</span></label>
+            <input class="input" id="minos-android" type="text" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="url-android"><span>Or Direct / GitHub Release URL</span></label>
+            <input class="input" id="url-android" type="url" placeholder="https://github.com/.../TypingMaestro.apk" />
+          </div>
+
+          <button class="btn btn-primary" id="publish-android" type="button" style="width:100%">Publish Android Build</button>
+        </section>
+
+        <!-- Windows -->
+        <section class="card card-pad">
+          <span class="pill pill-cyan" style="margin-bottom:10px">Windows (.exe / .msi / .zip)</span>
+          <h3 style="margin:0 0 8px">Windows Installer</h3>
+          <div id="current-windows" style="font-size:0.83rem;margin-bottom:12px"></div>
+
+          <div class="dropzone" id="drop-windows">
+            <strong>Click or Drop Windows Build</strong>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:4px">Supports .exe, .msi, .msix, .zip</div>
+            <input id="file-windows" type="file" accept=".exe,.msi,.msix,.zip" hidden />
+          </div>
+          <div id="picked-windows" style="font-size:0.82rem;color:var(--ink-2);margin:10px 0"></div>
+
+          <div class="field-group">
+            <label class="field-label" for="minos-windows"><span>Min Windows OS</span></label>
+            <input class="input" id="minos-windows" type="text" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="url-windows"><span>Or Direct / GitHub Release URL</span></label>
+            <input class="input" id="url-windows" type="url" placeholder="https://github.com/.../TypingMaestro-Setup.exe" />
+          </div>
+
+          <button class="btn btn-primary" id="publish-windows" type="button" style="width:100%">Publish Windows Build</button>
+        </section>
+
+        <!-- macOS -->
+        <section class="card card-pad">
+          <span class="pill pill-violet" style="margin-bottom:10px">macOS (.dmg / .pkg / .zip)</span>
+          <h3 style="margin:0 0 8px">macOS Bundle</h3>
+          <div id="current-macos" style="font-size:0.83rem;margin-bottom:12px"></div>
+
+          <div class="dropzone" id="drop-macos">
+            <strong>Click or Drop macOS Bundle</strong>
+            <div style="font-size:0.82rem;color:var(--muted);margin-top:4px">Supports .dmg, .pkg, .zip</div>
+            <input id="file-macos" type="file" accept=".dmg,.pkg,.zip" hidden />
+          </div>
+          <div id="picked-macos" style="font-size:0.82rem;color:var(--ink-2);margin:10px 0"></div>
+
+          <div class="field-group">
+            <label class="field-label" for="minos-macos"><span>Min macOS Version</span></label>
+            <input class="input" id="minos-macos" type="text" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="url-macos"><span>Or Direct / GitHub Release URL</span></label>
+            <input class="input" id="url-macos" type="url" placeholder="https://github.com/.../TypingMaestro-macOS.dmg" />
+          </div>
+
+          <button class="btn btn-primary" id="publish-macos" type="button" style="width:100%">Publish macOS Build</button>
+        </section>
+      </div>
+
+      <!-- Large File CLI Uploader + Official Team Inbox Reply -->
+      <div class="community-layout">
+        <section class="card card-pad">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+            <h3 style="margin:0">Large Builds (Up to 2 GB via GitHub Releases)</h3>
+            <button class="btn btn-secondary btn-sm" id="copyCliBtn" type="button">Copy CLI</button>
+          </div>
+          <p style="color:var(--ink-2);font-size:0.9rem;margin-top:0">
+            For installers larger than 45 MB (or to batch-upload Android, Windows, and macOS in one release without storing binaries inside git history), run the included helper script — the website reads GitHub Releases automatically:
+          </p>
+          <pre class="code-block" id="cliCommandPreview"></pre>
+        </section>
+
+        <section class="card card-pad">
+          <h3 style="margin:0 0 6px">Official Team Reply Console</h3>
+          <p style="color:var(--muted);font-size:0.86rem;margin-top:0">
+            Reply directly as <strong>Typing Maestro Team</strong> to user feedback — replies sync immediately to both the Website Message Box and the app's Profile Inbox.
+          </p>
+          <div class="thread-list" id="adminInboxList" style="max-height:420px"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="js/upload.js"></script>
+</body>
+</html>

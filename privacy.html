@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Typing Maestro</title>
+  <meta name="description" content="Official Privacy Policy for Typing Maestro across Android, Windows, macOS, and the Typing Maestro website." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/logo.png" alt="Typing Maestro Logo" />
+        <span>
+          Typing Maestro
+          <span class="brand-tag">Privacy Policy</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#downloads">Downloads</a>
+        <a href="index.html#features">All Features</a>
+        <a href="index.html#community">Feedback &amp; Inbox</a>
+        <a class="active" href="privacy.html">Privacy Policy</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="index.html">← Back to Home</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">Legal &amp; Transparency · Effective December 26, 2026</span>
+        <h1>Privacy Policy for Typing Maestro</h1>
+        <p>
+          Applies to the Typing Maestro application (package <code>com.typingmaestro.hud</code>) on Android, Windows, and macOS, and the official Typing Maestro website.
+        </p>
+      </div>
+
+      <div class="privacy-doc-layout">
+        <aside class="card toc-card">
+          <strong>Contents</strong>
+          <ul class="toc-list">
+            <li><a href="#scope">1. Publisher &amp; Scope</a></li>
+            <li><a href="#collected">2. Data We Collect &amp; Process</a></li>
+            <li><a href="#permissions">3. Android &amp; Device Permissions</a></li>
+            <li><a href="#how-used">4. How We Use Information</a></li>
+            <li><a href="#third-party">5. Cloud Providers &amp; Sharing</a></li>
+            <li><a href="#retention">6. Retention, Control &amp; Deletion</a></li>
+            <li><a href="#children">7. Children's Privacy</a></li>
+            <li><a href="#changes">8. Policy Updates &amp; Contact</a></li>
+          </ul>
+        </aside>
+
+        <article class="card card-pad policy-article">
+          <h2 id="scope">1. Publisher &amp; Scope</h2>
+          <p>
+            Typing Maestro is published by <strong>Typing Maestro (ammaurya1947)</strong>. This Privacy Policy explains exactly what data Typing Maestro stores on your device, what limited information is transmitted when you use online features, how we protect user submissions, and how you can control or delete your data.
+          </p>
+          <p>
+            Typing Maestro is designed as a <strong>privacy-first, offline-capable</strong> typing trainer and exam simulator. You can practice English and Hindi typing, play Arcade games, analyze your Keymap Heatmap, and export PDF reports without creating an account, providing an email address, or viewing advertisements.
+          </p>
+
+          <h2 id="collected">2. Information We Collect &amp; Process</h2>
+          <table class="policy-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>What It Includes</th>
+                <th>Where Stored</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Local Profile &amp; Practice Data</strong></td>
+                <td>Chosen display name, XP level, 36 achievement badge progress, daily streak, 50-day practice calendar, WPM, accuracy, keystroke timing/error telemetry, keymap heatmap stats, custom practice passages, and exported PDF reports.</td>
+                <td>Stored locally on your device inside the app's SDL preference directory (<code>TypingMaestro</code>). Never uploaded automatically for marketing.</td>
+              </tr>
+              <tr>
+                <td><strong>Anonymous Authentication ID</strong></td>
+                <td>A randomly generated Firebase Anonymous UID (<code>auth.uid</code>) and refresh token created automatically without email, password, or phone login.</td>
+                <td>Cached locally in <code>TypingMaestro/Auth</code> and verified by Google Firebase Authentication when joining Online Tests.</td>
+              </tr>
+              <tr>
+                <td><strong>Online Test &amp; Live Room State</strong></td>
+                <td>Room code, chosen display name, anonymous UID, ready/typing status, real-time WPM/accuracy progress, and finalized exam results (write-once to prevent score tampering).</td>
+                <td>Google Firebase Realtime Database (<code>/AnywhereTests</code> and <code>/LabTests</code>) during active rooms and up to 24 hours before housekeeping cleanup.</td>
+              </tr>
+              <tr>
+                <td><strong>Feedback, Star Ratings &amp; Message Box</strong></td>
+                <td>Feedback category (Bug / Suggestion / Praise), optional 1–5 star rating, display name, message text, replies, and an optional phone number if you choose to submit one in-app or on the web.</td>
+                <td>Google Firebase Realtime Database (<code>/feedback</code> and <code>/messages</code>) and a local inbox cache on your device.</td>
+              </tr>
+              <tr>
+                <td><strong>Website Storage &amp; Admin Upload Studio</strong></td>
+                <td>Optional saved display name for convenient replies. For the developer only: a GitHub Personal Access Token if entered into the Upload Studio.</td>
+                <td>Browser <code>localStorage</code> only on your own device; this website sets zero advertising trackers or third-party analytics cookies.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p>
+            <strong>Phone Number Privacy Notice:</strong> If you provide an optional phone number while submitting feedback, it is stored solely so the product team can follow up on your support request. Optional phone numbers are <strong>never rendered or exposed publicly on the Typing Maestro website</strong>, and inside the app they are visible only on the submitting device.
+          </p>
+
+          <h2 id="permissions">3. Android &amp; Device Permissions</h2>
+          <p>The Android build of Typing Maestro declares only the minimal permissions required for network features and tactile feedback:</p>
+          <ul>
+            <li><code>INTERNET</code> &amp; <code>ACCESS_NETWORK_STATE</code> — used strictly to connect with Firebase for Online Tests, daily English/Hindi passage synchronization, Announcements, Feedback/Message Box sync, and opening external official links when tapped by you.</li>
+            <li><code>VIBRATE</code> — used strictly for optional tactile feedback during UI interactions.</li>
+          </ul>
+          <p>
+            Typing Maestro <strong>does not</strong> request or access your Contacts, Camera, Microphone, Fine/Coarse GPS Location, Call Logs, SMS, or cross-app advertising identifiers.
+          </p>
+
+          <h2 id="how-used">4. How We Use Information</h2>
+          <ul>
+            <li>Operate local typing engines, bilingual Hindi (Mangal Inscript) and English drills, keymap error diagnostics, and PDF performance exports.</li>
+            <li>Synchronize live Online Test rooms, server-clock countdowns, host moderation, and tamper-resistant exam submissions.</li>
+            <li>Compute aggregate app ratings, read bug reports/suggestions, and deliver developer replies in the Message Box.</li>
+          </ul>
+
+          <h2 id="third-party">5. Third-Party Services &amp; Data Sharing</h2>
+          <p>
+            We <strong>never sell, rent, or trade</strong> your personal data to advertisers, data brokers, or third parties, and Typing Maestro displays <strong>no third-party ads</strong>.
+          </p>
+          <p>Two infrastructure providers process limited technical or user-submitted data to power online features:</p>
+          <ul>
+            <li><strong>Google Firebase (Authentication &amp; Realtime Database):</strong> Hosts anonymous authentication, Online Test rooms, daily practice passage bank, announcements, ratings, feedback, and reply threads (<code>typing-maestro-antigem</code>).</li>
+            <li><strong>GitHub Pages &amp; GitHub Releases:</strong> Serves the static Typing Maestro website and downloadable Android, Windows, and macOS application installers.</li>
+          </ul>
+
+          <h2 id="retention">6. Data Retention, Control &amp; Deletion</h2>
+          <ul>
+            <li><strong>Local Data:</strong> You own all local typing statistics, history, and PDF exports. You can delete them at any time by clearing Typing Maestro's app storage/data in your OS settings or uninstalling the application.</li>
+            <li><strong>Online Rooms:</strong> Stale Online Test rooms are automatically purged by scheduled housekeeping after 24 hours.</li>
+            <li><strong>Feedback &amp; Deletion Requests:</strong> To request removal or correction of any feedback post or message thread you submitted, contact us via the <a href="index.html#community">Feedback / Message Box</a> or open a request on our <a href="https://github.com/ammaurya1947/Antigem-typing-code/issues" target="_blank" rel="noopener">GitHub Support Issues</a>.</li>
+          </ul>
+
+          <h2 id="children">7. Children's Privacy</h2>
+          <p>
+            Typing Maestro is an educational keyboard-training utility suitable for learners of all ages. We do not knowingly collect personal registration accounts, emails, passwords, or behavioral advertising profiles from children under 13 (or the minimum age required in your jurisdiction). Users should avoid including sensitive personal information in public feedback message bodies.
+          </p>
+
+          <h2 id="changes">8. Policy Updates &amp; Contact</h2>
+          <p>
+            When we add new platform capabilities or data practices, we will update this page with a revised Effective Date and summarize significant updates inside the app's Announcements inbox.
+          </p>
+          <ul>
+            <li><strong>Publisher:</strong> Typing Maestro (<code>ammaurya1947</code>)</li>
+            <li><strong>Official Website:</strong> <a href="https://ammaurya1947.github.io/typing-maestro-website/">https://ammaurya1947.github.io/typing-maestro-website/</a></li>
+            <li><strong>Source &amp; Support Issues:</strong> <a href="https://github.com/ammaurya1947/Antigem-typing-code/issues" target="_blank" rel="noopener">github.com/ammaurya1947/Antigem-typing-code/issues</a></li>
+            <li><strong>Interactive Support:</strong> <a href="index.html#community">Live Feedback &amp; Message Box</a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Typing Maestro · Official Privacy Policy (Effective December 26, 2026)</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#downloads">Downloads</a>
+        <a href="index.html#community">Message Box</a>
+        <a href="upload.html">Upload Studio</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    const t = document.getElementById('navToggle');
+    const l = document.getElementById('navLinks');
+    if (t && l) t.addEventListener('click', () => l.classList.toggle('open'));
+  </script>
+</body>
+</html>

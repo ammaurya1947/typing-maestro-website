@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typing Maestro — Official Website &amp; Downloads (Android, Windows, macOS)</title>
+  <meta name="description" content="Official Typing Maestro portal: download Android, Windows, and macOS builds, explore 30+ exam presets, bilingual English &amp; Hindi Mangal Inscript typing drills, live multiplayer rooms, ratings, feedback, message box, and privacy policy." />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/logo.png" alt="Typing Maestro Logo" />
+        <span>
+          Typing Maestro
+          <span class="brand-tag">Official Portal</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#downloads">Downloads</a>
+        <a href="#about">About</a>
+        <a href="#features">All Features</a>
+        <a href="#gallery">Screenshots</a>
+        <a href="#community">Feedback &amp; Inbox</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-secondary btn-sm hide-mobile" href="upload.html">Upload Builds</a>
+        <a class="btn btn-primary btn-sm" href="#downloads">Get App</a>
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="pill">Native C++17 &amp; SDL3 · Android · Windows · macOS</span>
+          <h1>
+            Master Speed &amp; Accuracy on
+            <span class="hero-gradient">Every Platform.</span>
+          </h1>
+          <p class="hero-sub">
+            Typing Maestro is a high-frame-rate bilingual typing studio featuring English QWERTY &amp; Hindi Mangal Inscript drills, 30+ strict government exam presets, reflex arcade games, real-time online rooms, per-key heatmap diagnostics, and PDF performance reports.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="heroDownloadBtn" href="#downloads">Download Typing Maestro</a>
+            <a class="btn btn-secondary" href="#features">Explore All Features</a>
+            <a class="btn btn-ghost" href="#community" id="heroRatingPill">★ Rate &amp; Message Box</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <strong>6 Modes</strong>
+              <span>Sprint, Test, Learn, Exam, Custom &amp; Arcade</span>
+            </div>
+            <div class="stat-chip">
+              <strong>30+ Exams</strong>
+              <span>SSC, RRB, AIIMS, CPCT, UPSSSC &amp; more</span>
+            </div>
+            <div class="stat-chip">
+              <strong>10,000+</strong>
+              <span>English &amp; Devanagari Hindi word banks</span>
+            </div>
+            <div class="stat-chip">
+              <strong>36 Badges</strong>
+              <span>50-day streaks, heatmaps &amp; PDF exports</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-glow hero-showcase">
+          <div class="hero-screen-frame">
+            <img src="assets/screenshots/online_room.png" alt="Typing Maestro Online Test Room preview" />
+          </div>
+          <div class="hero-screen-caption">
+            <span>Live Online Test Room &amp; Synchronized Typing HUD</span>
+            <a href="#gallery">View 5 previews →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Downloads -->
+    <section class="section" id="downloads">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-cyan">Cross-Platform Releases</span>
+          <h2>Download Typing Maestro for Android, Windows &amp; macOS</h2>
+          <p>
+            Official packages published directly by the developer. Every release displays file size, version tag, and SHA-256 checksum verification before you install.
+          </p>
+        </div>
+
+        <div class="downloads-toolbar">
+          <span class="pill pill-muted" id="releaseStatusText">Checking published builds...</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-secondary btn-sm" id="openHistoryBtn" type="button">Release History</button>
+            <a class="btn btn-ghost btn-sm" href="upload.html">Developer Upload Studio →</a>
+          </div>
+        </div>
+
+        <div class="platform-grid" id="platformGrid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About My App -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="about-grid">
+          <div class="card card-pad">
+            <span class="pill">About Typing Maestro</span>
+            <h2 style="margin:14px 0 10px;font-size:1.85rem">Built for Serious Typists, Exam Aspirants &amp; Classrooms</h2>
+            <p style="color:var(--ink-2);margin-top:0">
+              Unlike bloated browser wrappers, Typing Maestro is engineered in native C++17 with SDL3, SDL3_ttf, and HarfBuzz text shaping. Every keystroke is measured locally with sub-millisecond timing, anti-aliased vector rendering, and zero ad-tracking bloat.
+            </p>
+            <p style="color:var(--ink-2)">
+              Whether you are training muscle memory row-by-row from scratch, preparing for strict Indian government typing exams (SSC CGL/CHSL, RRB NTPC, CPCT, UPSSSC, UKPSC, DSSSB), competing in Typing Race Arena, or running timed Computer Lab exams — everything lives in one unified HUD.
+            </p>
+            <ul class="checklist">
+              <li><span class="check-dot">✓</span><span><strong>True Offline-First Core:</strong> Drills, word banks, keymap telemetry, 50-day calendar, and PDF report export run directly on your device.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Physical Keyboard Ergonomics:</strong> Automatic landscape focus mode on mobile phones suppresses unwanted on-screen IME popups while typing.</span></li>
+              <li><span class="check-dot">✓</span><span><strong>Zero Ads &amp; Zero Data Selling:</strong> Backed by transparent local storage and Google Firebase RTDB solely for online rooms and feedback sync.</span></li>
+            </ul>
+          </div>
+
+          <div class="card card-pad">
+            <span class="pill pill-violet">Architecture &amp; Sync</span>
+            <h2 style="margin:14px 0 10px;font-size:1.55rem">Connected Seamlessly to Your Profile Page</h2>
+            <p style="color:var(--ink-2);margin-top:0">
+              This official website shares the live Firebase Realtime Database backend used by Typing Maestro's in-app Profile screen:
+            </p>
+            <div class="build-meta" style="grid-template-columns:1fr;gap:12px">
+              <div>
+                <span>Official Website Link</span>
+                <strong>Integrated in Profile Page → Official Website</strong>
+              </div>
+              <div>
+                <span>Feedback &amp; Star Ratings</span>
+                <strong>Web submissions appear directly in the app's Profile Messages inbox</strong>
+              </div>
+              <div>
+                <span>Two-Way Message Box</span>
+                <strong>Reply to announcements or feedback threads from either the app or browser</strong>
+              </div>
+              <div>
+                <span>Daily Passage Sync</span>
+                <strong>Automated daily English &amp; Hindi Mangal Inscript exam passages</strong>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+              <a class="btn btn-secondary btn-sm" href="#community">Open Message Box</a>
+              <a class="btn btn-ghost btn-sm" href="privacy.html">Read Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-gold">Complete Feature Suite</span>
+          <h2>All Features Available in Typing Maestro</h2>
+          <p>
+            Filter by category to explore every training engine, official exam rule engine, arcade game, online room feature, and diagnostic tool included in the app.
+          </p>
+        </div>
+
+        <div class="tabs-bar" id="featureTabs" role="tablist" aria-label="Feature categories">
+          <button class="tab-btn active" type="button" data-filter="all">All Features (9)</button>
+          <button class="tab-btn" type="button" data-filter="engines">Typing Engines</button>
+          <button class="tab-btn" type="button" data-filter="exams">Exam Presets</button>
+          <button class="tab-btn" type="button" data-filter="online">Online Rooms &amp; Lab</button>
+          <button class="tab-btn" type="button" data-filter="arcade">Arcade &amp; Race</button>
+          <button class="tab-btn" type="button" data-filter="analytics">Analytics &amp; PDF</button>
+          <button class="tab-btn" type="button" data-filter="bilingual">Hindi &amp; English</button>
+        </div>
+
+        <div class="features-grid" id="featuresGrid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots Gallery -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-cyan">Inside the App</span>
+          <h2>Real Screenshots from Typing Maestro</h2>
+          <p>Click any screenshot to inspect full-resolution UI details from Online Tests, Split-View sessions, Live Spectator monitoring, and Multi-Session Rules.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="card shot-card" data-src="assets/screenshots/online_room.png" data-title="Anywhere Online Test Room Lobby">
+            <img src="assets/screenshots/online_room.png" alt="Typing Maestro Online Room Lobby" loading="lazy" />
+            <div class="shot-meta">
+              <strong>Online Room Lobby</strong>
+              <span>Host controls, ready states &amp; synchronized start</span>
+            </div>
+          </article>
+
+          <article class="card shot-card" data-src="assets/screenshots/online_split.png" data-title="Live Typing Session &amp; Progress Split View">
+            <img src="assets/screenshots/online_split.png" alt="Typing Maestro Split View" loading="lazy" />
+            <div class="shot-meta">
+              <strong>Split-View Typing HUD</strong>
+              <span>Live WPM, accuracy &amp; participant status feed</span>
+            </div>
+          </article>
+
+          <article class="card shot-card" data-src="assets/screenshots/online_spectate.png" data-title="Live Spectator &amp; Candidate Leaderboard">
+            <img src="assets/screenshots/online_spectate.png" alt="Typing Maestro Spectator Console" loading="lazy" />
+            <div class="shot-meta">
+              <strong>Spectator &amp; Results Console</strong>
+              <span>Real-time candidate progress &amp; finalized scores</span>
+            </div>
+          </article>
+
+          <article class="card shot-card" data-src="assets/screenshots/live_test_intro_2sessions.png" data-title="Multi-Session Live Exam Overview">
+            <img src="assets/screenshots/live_test_intro_2sessions.png" alt="Two-Session Live Test Intro" loading="lazy" />
+            <div class="shot-meta">
+              <strong>Multi-Session Live Exam</strong>
+              <span>Sequential bilingual sessions with scheduled breaks</span>
+            </div>
+          </article>
+
+          <article class="card shot-card" data-src="assets/screenshots/live_test_intro_2sessions_rules.png" data-title="Exam Rules &amp; Scoring Briefing">
+            <img src="assets/screenshots/live_test_intro_2sessions_rules.png" alt="Live Test Rules Briefing" loading="lazy" />
+            <div class="shot-meta">
+              <strong>Exam Scoring Rules Modal</strong>
+              <span>Clear WPM, KDPH &amp; mistake-cap briefing before launch</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ratings, Feedback & Live Message Box -->
+    <section class="section" id="community">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill pill-gold">Ratings · Feedback · Live Message Box</span>
+          <h2>Rate Typing Maestro &amp; Talk With Us</h2>
+          <p>
+            Every rating, bug report, feature suggestion, and message reply syncs directly with the Typing Maestro app's Profile Message Box via Firebase Realtime Database.
+          </p>
+        </div>
+
+        <div class="community-layout">
+          <!-- Left: Ratings Summary + Feedback Form -->
+          <div class="card card-pad">
+            <div class="rating-summary">
+              <div class="rating-big">
+                <div class="rating-score" id="ratingScoreBig">—</div>
+                <div class="rating-stars-static" id="ratingStarsStatic">☆☆☆☆☆</div>
+                <div style="font-size:0.8rem;color:var(--muted)" id="ratingCountLabel">Loading ratings...</div>
+              </div>
+              <div class="rating-bars" id="ratingBars"></div>
+            </div>
+
+            <h3 style="margin:0 0 14px">Send Feedback &amp; App Rating</h3>
+            <form id="feedbackForm">
+              <div class="field-group">
+                <div class="field-label"><span>Feedback Type</span></div>
+                <div class="chip-row">
+                  <button class="cat-chip active" type="button" data-category="praise">Praise</button>
+                  <button class="cat-chip" type="button" data-category="suggestion">Suggestion</button>
+                  <button class="cat-chip" type="button" data-category="bug">Bug Report</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label"><span>Rate Typing Maestro (Optional)</span></div>
+                <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Star rating">
+                  <div class="stars-row">
+                    <button class="star-btn" type="button" data-value="1" aria-label="1 star">★</button>
+                    <button class="star-btn" type="button" data-value="2" aria-label="2 stars">★</button>
+                    <button class="star-btn" type="button" data-value="3" aria-label="3 stars">★</button>
+                    <button class="star-btn" type="button" data-value="4" aria-label="4 stars">★</button>
+                    <button class="star-btn" type="button" data-value="5" aria-label="5 stars">★</button>
+                  </div>
+                  <span class="star-caption" id="starCaption">Tap a star to rate</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fbName"><span>Your Display Name</span></label>
+                <input class="input" id="fbName" type="text" maxlength="80" placeholder="e.g. Aarav, Priya, or TypingPro" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fbPhone">
+                  <span>Optional Contact / Phone</span>
+                  <span style="font-weight:500;color:var(--muted)">Never shown publicly</span>
+                </label>
+                <input class="input" id="fbPhone" type="tel" maxlength="24" placeholder="Optional — private to product team only" />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="fbText">
+                  <span>Your Message / Review</span>
+                  <span id="fbCharCount" style="font-weight:500;color:var(--muted)">0 / 4000</span>
+                </label>
+                <textarea class="textarea" id="fbText" required minlength="10" maxlength="4000" placeholder="Share what you love, report an issue, or suggest an exam preset / feature..."></textarea>
+              </div>
+
+              <button class="btn btn-primary" id="fbSubmitBtn" type="submit" style="width:100%">
+                Submit Rating &amp; Message
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Live Message Box -->
+          <div class="card card-pad">
+            <div class="inbox-header">
+              <div>
+                <h3 style="margin:0">Live Message Box</h3>
+                <span style="font-size:0.82rem;color:var(--emerald)" id="inboxSyncStatus">Connecting to Firebase...</span>
+              </div>
+              <button class="btn btn-secondary btn-sm" id="refreshInboxBtn" type="button">↻ Sync</button>
+            </div>
+
+            <div class="tabs-bar" id="inboxTabs" style="margin-bottom:14px">
+              <button class="tab-btn active" type="button" data-inbox="all">All Threads</button>
+              <button class="tab-btn" type="button" data-inbox="feedback">Feedback &amp; Reviews</button>
+              <button class="tab-btn" type="button" data-inbox="announcements">Announcements</button>
+            </div>
+
+            <div class="thread-list" id="inboxThreadList">
+              <!-- Populated dynamically by js/app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actual Privacy Policy Overview -->
+    <section class="section" id="privacy-overview">
+      <div class="container">
+        <div class="card card-glow card-pad privacy-overview-grid">
+          <div>
+            <span class="pill">Official Privacy Policy · Effective December 26, 2026</span>
+            <h2 style="margin:12px 0 10px">Clear, Honest Privacy — No Ads, No Data Brokers</h2>
+            <p style="color:var(--ink-2);margin:0 0 14px">
+              Typing Maestro keeps your typing statistics, keystroke telemetry, custom passages, and PDF exports locally on your device. Online Test rooms use anonymous Firebase UIDs without mandatory account creation, and optional phone numbers entered in Feedback are never displayed publicly on this website.
+            </p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a class="btn btn-primary btn-sm" href="privacy.html">Read Full Privacy Policy</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/ammaurya1947/Antigem-typing-code" target="_blank" rel="noopener">Source Repository</a>
+            </div>
+          </div>
+
+          <div class="build-meta" style="margin:0;grid-template-columns:1fr">
+            <div><span>Local Device Data</span><strong>WPM, accuracy, keymap heatmap, 50-day calendar &amp; custom texts</strong></div>
+            <div><span>Android Permissions</span><strong>INTERNET, ACCESS_NETWORK_STATE, VIBRATE only</strong></div>
+            <div><span>Third-Party Sharing</span><strong>Zero ad networks · Never sold or rented</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>
+        <strong style="color:var(--ink)">Typing Maestro</strong> · Official Website &amp; Multi-Platform Release Hub<br />
+        <span>Publisher: ammaurya1947 · Built for Android, Windows &amp; macOS</span>
+      </div>
+      <div class="footer-links">
+        <a href="#downloads">Downloads</a>
+        <a href="#features">Features</a>
+        <a href="#community">Feedback &amp; Message Box</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="upload.html">Upload Studio</a>
+        <a href="https://github.com/ammaurya1947/Antigem-typing-code" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Screenshot Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="card card-pad modal-box">
+      <div class="modal-head">
+        <strong id="lightboxTitle">App Preview</strong>
+        <button class="btn btn-ghost btn-sm" id="lightboxClose" type="button">✕ Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="" style="width:100%;border-radius:12px" />
+    </div>
+  </div>
+
+  <!-- Release History Modal -->
+  <div class="modal-backdrop" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+    <div class="card card-pad modal-box">
+      <div class="modal-head">
+        <strong id="historyTitle">Release History &amp; Assets</strong>
+        <button class="btn btn-ghost btn-sm" id="historyClose" type="button">✕ Close</button>
+      </div>
+      <div id="historyBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

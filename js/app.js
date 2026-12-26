@@ -185,7 +185,7 @@ function renderDownloads() {
       badge.textContent = build.version || 'Ready';
     } else {
       badge.className = 'pill pill-muted';
-      badge.textContent = 'Pending Upload';
+      badge.textContent = 'Coming Soon';
     }
 
     head.append(titleWrap, badge);
@@ -197,7 +197,7 @@ function renderDownloads() {
     desc.style.fontSize = '0.91rem';
     desc.textContent = build
       ? (build.notes || `Official ${meta.name} package ready for installation.`)
-      : `No ${meta.name} installer has been uploaded yet. Upload a ${meta.extensions.join(' / ')} build via Upload Studio.`;
+      : `The official ${meta.name} installer (${meta.extensions.join(' / ')}) is coming soon. Try the Interactive HUD Demo above while we prepare this release.`;
     card.appendChild(desc);
 
     const metaBox = document.createElement('div');
@@ -212,7 +212,7 @@ function renderDownloads() {
         ]
       : [
           ['Formats', meta.extensions.join(', ')],
-          ['Status', 'Ready to upload'],
+          ['Status', 'Coming Soon'],
           ['Target OS', meta.defaultMinOs],
           ['Publisher', APP_CONFIG.publisher],
         ];
@@ -262,11 +262,12 @@ function renderDownloads() {
       dl.textContent = `Download ${build.fileName || meta.name}`;
       actions.appendChild(dl);
     } else {
-      const up = document.createElement('a');
-      up.className = 'btn btn-secondary';
-      up.href = `upload.html?platform=${pid}`;
-      up.textContent = `Upload ${meta.name} Build`;
-      actions.appendChild(up);
+      const soonBtn = document.createElement('button');
+      soonBtn.type = 'button';
+      soonBtn.className = 'btn btn-secondary';
+      soonBtn.disabled = true;
+      soonBtn.textContent = `${meta.name} — Coming Soon`;
+      actions.appendChild(soonBtn);
     }
 
     card.appendChild(actions);
@@ -292,7 +293,7 @@ function renderDownloads() {
     const liveCount = ['android', 'windows', 'macos'].filter((p) => Boolean(state.downloads.platforms[p])).length;
     countBadge.textContent = liveCount > 0
       ? `${liveCount}/3 platform installers live · Latest ${state.downloads.manifest?.latestVersion || 'v1.0.0'}`
-      : 'Waiting for first build upload · Use Upload Studio to publish Android, Windows & macOS installers';
+      : 'First official release coming soon · Android, Windows & macOS installers will appear here automatically';
   }
 }
 
@@ -756,11 +757,7 @@ function bindModalsAndGalleries() {
       if (history.length === 0) {
         const p = document.createElement('p');
         p.style.color = 'var(--ink-2)';
-        p.append('No published releases in history yet. Upload Android, Windows, or macOS builds in ');
-        const link = document.createElement('a');
-        link.href = 'upload.html';
-        link.textContent = 'Upload Studio';
-        p.append(link, '.');
+        p.textContent = 'No official releases published yet. Check back soon for Android, Windows, and macOS release notes and installers.';
         histBody.appendChild(p);
       } else {
         for (const rel of history) {

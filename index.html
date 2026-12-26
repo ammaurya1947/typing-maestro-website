@@ -23,6 +23,7 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="#downloads">Downloads</a>
+        <a href="#demo">Live HUD Demo</a>
         <a href="#about">About</a>
         <a href="#features">All Features</a>
         <a href="#gallery">Screenshots</a>
@@ -31,7 +32,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-secondary btn-sm hide-mobile" href="upload.html">Upload Builds</a>
+        <a class="btn btn-secondary btn-sm hide-mobile" href="#demo">Try Live Demo</a>
         <a class="btn btn-primary btn-sm" href="#downloads">Get App</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">☰</button>
       </div>
@@ -54,7 +55,7 @@
 
           <div class="hero-cta">
             <a class="btn btn-primary" id="heroDownloadBtn" href="#downloads">Download Typing Maestro</a>
-            <a class="btn btn-secondary" href="#features">Explore All Features</a>
+            <a class="btn btn-secondary" href="#demo">Try Interactive HUD</a>
             <a class="btn btn-ghost" href="#community" id="heroRatingPill">★ Rate &amp; Message Box</a>
           </div>
 
@@ -105,13 +106,28 @@
           <span class="pill pill-muted" id="releaseStatusText">Checking published builds...</span>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn btn-secondary btn-sm" id="openHistoryBtn" type="button">Release History</button>
-            <a class="btn btn-ghost btn-sm" href="upload.html">Developer Upload Studio →</a>
+            <a class="btn btn-ghost btn-sm" href="#demo">Try Interactive HUD Demo →</a>
           </div>
         </div>
 
         <div class="platform-grid" id="platformGrid">
           <!-- Populated dynamically by js/app.js -->
         </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live HUD Demo -->
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-header">
+          <span class="pill">Interactive Browser Preview</span>
+          <h2>Try the Typing Maestro HUD Live</h2>
+          <p>
+            Click any mode button, switch between English &amp; Hindi (Mangal), inspect the Keymap Heatmap, play the Arcade or Typing Race, preview an Online Test room, or open the Profile panel — right inside your browser.
+          </p>
+        </div>
+
+        <div id="interactiveHudRoot" class="tm-hud-root" aria-label="Interactive Typing Maestro HUD Demo"></div>
       </div>
     </section>
 
@@ -381,10 +397,10 @@
       </div>
       <div class="footer-links">
         <a href="#downloads">Downloads</a>
+        <a href="#demo">Live HUD Demo</a>
         <a href="#features">Features</a>
         <a href="#community">Feedback &amp; Message Box</a>
         <a href="privacy.html">Privacy Policy</a>
-        <a href="upload.html">Upload Studio</a>
         <a href="https://github.com/ammaurya1947/Antigem-typing-code" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
@@ -415,5 +431,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/hud-demo.js"></script>
 </body>
 </html>

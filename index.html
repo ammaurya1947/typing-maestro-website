@@ -23,16 +23,15 @@
 
       <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="#downloads">Downloads</a>
-        <a href="#demo">Live HUD Demo</a>
+        <a href="#gallery">App Screenshots</a>
         <a href="#about">About</a>
         <a href="#features">All Features</a>
-        <a href="#gallery">Screenshots</a>
         <a href="#community">Feedback &amp; Inbox</a>
         <a href="privacy.html">Privacy Policy</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn btn-secondary btn-sm hide-mobile" href="#demo">Try Live Demo</a>
+        <a class="btn btn-secondary btn-sm hide-mobile" href="#gallery">View Screenshots</a>
         <a class="btn btn-primary btn-sm" href="#downloads">Get App</a>
         <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu">☰</button>
       </div>
@@ -55,7 +54,7 @@
 
           <div class="hero-cta">
             <a class="btn btn-primary" id="heroDownloadBtn" href="#downloads">Download Typing Maestro</a>
-            <a class="btn btn-secondary" href="#demo">Try Interactive HUD</a>
+            <a class="btn btn-secondary" href="#gallery">Browse App Screens</a>
             <a class="btn btn-ghost" href="#community" id="heroRatingPill">★ Rate &amp; Message Box</a>
           </div>
 
@@ -81,11 +80,11 @@
 
         <div class="card card-glow hero-showcase">
           <div class="hero-screen-frame">
-            <img src="assets/screenshots/online_room.png" alt="Typing Maestro Online Test Room preview" />
+            <img src="assets/screenshots/home_en.png" alt="Typing Maestro Home Dashboard preview" />
           </div>
           <div class="hero-screen-caption">
-            <span>Live Online Test Room &amp; Synchronized Typing HUD</span>
-            <a href="#gallery">View 5 previews →</a>
+            <span>Unified C++/SDL3 Typing Maestro HUD</span>
+            <a href="#gallery">Explore all screens →</a>
           </div>
         </div>
       </div>
@@ -106,28 +105,13 @@
           <span class="pill pill-muted" id="releaseStatusText">Checking published builds...</span>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button class="btn btn-secondary btn-sm" id="openHistoryBtn" type="button">Release History</button>
-            <a class="btn btn-ghost btn-sm" href="#demo">Try Interactive HUD Demo →</a>
+            <a class="btn btn-ghost btn-sm" href="#gallery">Browse All Screens →</a>
           </div>
         </div>
 
         <div class="platform-grid" id="platformGrid">
           <!-- Populated dynamically by js/app.js -->
         </div>
-      </div>
-    </section>
-
-    <!-- Interactive Live HUD Demo -->
-    <section class="section" id="demo">
-      <div class="container">
-        <div class="section-header">
-          <span class="pill">Interactive Browser Preview</span>
-          <h2>Try the Typing Maestro HUD Live</h2>
-          <p>
-            Click any mode button, switch between English &amp; Hindi (Mangal), inspect the Keymap Heatmap, play the Arcade or Typing Race, preview an Online Test room, or open the Profile panel — right inside your browser.
-          </p>
-        </div>
-
-        <div id="interactiveHudRoot" class="tm-hud-root" aria-label="Interactive Typing Maestro HUD Demo"></div>
       </div>
     </section>
 
@@ -211,55 +195,50 @@
       </div>
     </section>
 
-    <!-- Screenshots Gallery -->
+    <!-- Serial Screenshots Viewer & Feature Browser -->
     <section class="section" id="gallery">
       <div class="container">
         <div class="section-header">
-          <span class="pill pill-cyan">Inside the App</span>
-          <h2>Real Screenshots from Typing Maestro</h2>
-          <p>Click any screenshot to inspect full-resolution UI details from Online Tests, Split-View sessions, Live Spectator monitoring, and Multi-Session Rules.</p>
+          <span class="pill pill-cyan">Complete App Gallery</span>
+          <h2>Explore Every Screen of Typing Maestro</h2>
+          <p>
+            Select any section above (Home, Instant Sprint, Learn Typing, Typing Test, Exam Practice, Custom &amp; Notebook, Online Test, Games &amp; Race, Review &amp; History) to view its screenshots in serial order. Use Left/Right arrows, swipe, or tap thumbnails below.
+          </p>
         </div>
 
-        <div class="gallery-grid">
-          <article class="card shot-card" data-src="assets/screenshots/online_room.png" data-title="Anywhere Online Test Room Lobby">
-            <img src="assets/screenshots/online_room.png" alt="Typing Maestro Online Room Lobby" loading="lazy" />
-            <div class="shot-meta">
-              <strong>Online Room Lobby</strong>
-              <span>Host controls, ready states &amp; synchronized start</span>
-            </div>
-          </article>
+        <!-- Top Category / History Strip -->
+        <div class="tabs-bar gallery-cat-bar" id="galleryTabs" role="tablist" aria-label="Screenshot categories"></div>
 
-          <article class="card shot-card" data-src="assets/screenshots/online_split.png" data-title="Live Typing Session &amp; Progress Split View">
-            <img src="assets/screenshots/online_split.png" alt="Typing Maestro Split View" loading="lazy" />
-            <div class="shot-meta">
-              <strong>Split-View Typing HUD</strong>
-              <span>Live WPM, accuracy &amp; participant status feed</span>
-            </div>
-          </article>
+        <!-- Main Large Viewer Card -->
+        <div class="card card-glow gallery-viewer" id="galleryViewer">
+          <div class="gv-stage">
+            <button class="gv-arrow gv-prev" id="galleryPrevBtn" type="button" aria-label="Previous screenshot">‹</button>
+            <img id="galleryMainImg" src="assets/screenshots/home_en.png" alt="Typing Maestro App Screenshot" loading="eager" />
+            <button class="gv-arrow gv-next" id="galleryNextBtn" type="button" aria-label="Next screenshot">›</button>
+            <span class="gv-counter" id="galleryCounter">1 / 1</span>
+          </div>
 
-          <article class="card shot-card" data-src="assets/screenshots/online_spectate.png" data-title="Live Spectator &amp; Candidate Leaderboard">
-            <img src="assets/screenshots/online_spectate.png" alt="Typing Maestro Spectator Console" loading="lazy" />
-            <div class="shot-meta">
-              <strong>Spectator &amp; Results Console</strong>
-              <span>Real-time candidate progress &amp; finalized scores</span>
+          <div class="gv-info">
+            <div>
+              <div class="gv-meta-row">
+                <span class="pill pill-cyan" id="galleryCategoryPill">Home &amp; Profile</span>
+                <span class="pill pill-muted" id="gallerySerialPill">Screen #1</span>
+              </div>
+              <h3 id="galleryTitle">Typing Maestro Home Dashboard</h3>
+              <p id="galleryCaption">Loading screenshots...</p>
             </div>
-          </article>
+            <div class="gv-controls">
+              <button class="btn btn-ghost btn-sm" id="galleryAutoBtn" type="button">▶ Auto Slide</button>
+              <button class="btn btn-secondary btn-sm" id="galleryZoomBtn" type="button">⤢ Full View</button>
+            </div>
+          </div>
 
-          <article class="card shot-card" data-src="assets/screenshots/live_test_intro_2sessions.png" data-title="Multi-Session Live Exam Overview">
-            <img src="assets/screenshots/live_test_intro_2sessions.png" alt="Two-Session Live Test Intro" loading="lazy" />
-            <div class="shot-meta">
-              <strong>Multi-Session Live Exam</strong>
-              <span>Sequential bilingual sessions with scheduled breaks</span>
-            </div>
-          </article>
-
-          <article class="card shot-card" data-src="assets/screenshots/live_test_intro_2sessions_rules.png" data-title="Exam Rules &amp; Scoring Briefing">
-            <img src="assets/screenshots/live_test_intro_2sessions_rules.png" alt="Live Test Rules Briefing" loading="lazy" />
-            <div class="shot-meta">
-              <strong>Exam Scoring Rules Modal</strong>
-              <span>Clear WPM, KDPH &amp; mistake-cap briefing before launch</span>
-            </div>
-          </article>
+          <!-- Serial Thumbnail Strip Below -->
+          <div class="gv-thumbs-wrap">
+            <button class="gv-thumb-nav" id="thumbPrevBtn" type="button" aria-label="Scroll thumbnails left">‹</button>
+            <div class="gv-thumbs" id="galleryThumbs" role="listbox" aria-label="Serial screenshot thumbnails"></div>
+            <button class="gv-thumb-nav" id="thumbNextBtn" type="button" aria-label="Scroll thumbnails right">›</button>
+          </div>
         </div>
       </div>
     </section>
@@ -397,7 +376,7 @@
       </div>
       <div class="footer-links">
         <a href="#downloads">Downloads</a>
-        <a href="#demo">Live HUD Demo</a>
+        <a href="#gallery">App Screenshots</a>
         <a href="#features">Features</a>
         <a href="#community">Feedback &amp; Message Box</a>
         <a href="privacy.html">Privacy Policy</a>
@@ -431,6 +410,6 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <script type="module" src="js/app.js"></script>
-  <script type="module" src="js/hud-demo.js"></script>
+  <script type="module" src="js/gallery.js"></script>
 </body>
 </html>

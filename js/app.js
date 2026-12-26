@@ -172,83 +172,11 @@ function renderDownloads() {
       <div class="platform-icon ${pid}">${platformSvg(pid)}</div>
       <div>
         <h3>${meta.name}</h3>
-        <span class="platform-sub">${meta.badge}</span>
       </div>
     `;
 
-    const badge = document.createElement('span');
-    if (isRec) {
-      badge.className = 'pill';
-      badge.textContent = 'Recommended';
-    } else if (build) {
-      badge.className = 'pill pill-cyan';
-      badge.textContent = build.version || 'Ready';
-    } else {
-      badge.className = 'pill pill-muted';
-      badge.textContent = 'Coming Soon';
-    }
-
-    head.append(titleWrap, badge);
+    head.append(titleWrap);
     card.appendChild(head);
-
-    const desc = document.createElement('p');
-    desc.style.margin = '0';
-    desc.style.color = 'var(--ink-2)';
-    desc.style.fontSize = '0.91rem';
-    desc.textContent = build
-      ? (build.notes || `Official ${meta.name} package ready for installation.`)
-      : `The official ${meta.name} installer (${meta.extensions.join(' / ')}) is coming soon. Try the Interactive HUD Demo above while we prepare this release.`;
-    card.appendChild(desc);
-
-    const metaBox = document.createElement('div');
-    metaBox.className = 'build-meta';
-
-    const cells = build
-      ? [
-          ['Version', build.version || 'v1.0.0'],
-          ['File Size', formatBytes(build.sizeBytes)],
-          ['Target OS', build.minOs || meta.defaultMinOs],
-          ['Channel', build.downloads != null ? `${build.downloads} downloads` : (build.source || 'Direct CDN')],
-        ]
-      : [
-          ['Formats', meta.extensions.join(', ')],
-          ['Status', 'Coming Soon'],
-          ['Target OS', meta.defaultMinOs],
-          ['Publisher', APP_CONFIG.publisher],
-        ];
-
-    for (const [label, val] of cells) {
-      const cell = document.createElement('div');
-      const sp = document.createElement('span');
-      sp.textContent = label;
-      const st = document.createElement('strong');
-      st.textContent = val;
-      cell.append(sp, st);
-      metaBox.appendChild(cell);
-    }
-    card.appendChild(metaBox);
-
-    if (build && build.sha256) {
-      const shaRow = document.createElement('div');
-      shaRow.className = 'sha-row';
-      const code = document.createElement('span');
-      code.className = 'sha-code';
-      code.textContent = `SHA-256: ${build.sha256}`;
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button';
-      copyBtn.className = 'btn btn-ghost btn-sm';
-      copyBtn.textContent = 'Copy';
-      copyBtn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(build.sha256);
-          showToast('Checksum copied', `${meta.name} SHA-256 copied to clipboard.`);
-        } catch {
-          showToast('Copy failed', 'Select and copy the checksum manually.', true);
-        }
-      });
-      shaRow.append(code, copyBtn);
-      card.appendChild(shaRow);
-    }
 
     const actions = document.createElement('div');
     actions.className = 'platform-actions';
@@ -259,41 +187,20 @@ function renderDownloads() {
       dl.href = build.url;
       dl.setAttribute('download', build.fileName || '');
       dl.rel = 'noopener';
-      dl.textContent = `Download ${build.fileName || meta.name}`;
+      dl.textContent = 'Download';
       actions.appendChild(dl);
     } else {
       const soonBtn = document.createElement('button');
       soonBtn.type = 'button';
       soonBtn.className = 'btn btn-secondary';
       soonBtn.disabled = true;
-      soonBtn.textContent = `${meta.name} — Coming Soon`;
+      soonBtn.textContent = 'Download';
       actions.appendChild(soonBtn);
     }
 
     card.appendChild(actions);
 
-    const details = document.createElement('details');
-    details.className = 'install-details';
-    const summary = document.createElement('summary');
-    summary.textContent = `${meta.name} installation guide`;
-    const ol = document.createElement('ol');
-    for (const step of meta.installSteps) {
-      const li = document.createElement('li');
-      li.textContent = step;
-      ol.appendChild(li);
-    }
-    details.append(summary, ol);
-    card.appendChild(details);
-
     grid.appendChild(card);
-  }
-
-  const countBadge = el('releaseStatusText');
-  if (countBadge) {
-    const liveCount = ['android', 'windows', 'macos'].filter((p) => Boolean(state.downloads.platforms[p])).length;
-    countBadge.textContent = liveCount > 0
-      ? `${liveCount}/3 platform installers live · Latest ${state.downloads.manifest?.latestVersion || 'v1.0.0'}`
-      : 'First official release coming soon · Android, Windows & macOS installers will appear here automatically';
   }
 }
 
@@ -876,6 +783,24 @@ async function init() {
         : 'Auto-refreshing · App & Web';
     }
   );
+
+  // Scroll-spy active nav link + floating quick-action dock
+  const spyLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const dock = el('dock');
+  const onScroll = () => {
+    let cur = '';
+    for (const a of spyLinks) {
+      const href = a.getAttribute('href');
+      const sec = href && href.length > 1 ? document.querySelector(href) : null;
+      if (sec && sec.getBoundingClientRect().top < 160) cur = href;
+    }
+    for (const a of spyLinks) {
+      a.classList.toggle('spy', a.getAttribute('href') === cur);
+    }
+    if (dock) dock.classList.toggle('show', window.scrollY > 600);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 }
 
 init();
